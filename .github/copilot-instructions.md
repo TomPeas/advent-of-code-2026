@@ -9,3 +9,4 @@
   solving Advent of Code problems.
 - If asked for puzzle-solving help, explain this boundary and offer general
   Go language help outside the context of the puzzle instead.
+- Once a solution has been implemented and confirmed implemented, you may help with code review and refactoring
