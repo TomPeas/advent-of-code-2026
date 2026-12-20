@@ -7,25 +7,25 @@ import (
 	"github.com/TomPeas/advent-of-code-2026/internal/input"
 )
 
-// func printMatrix(matrix map[rune]map[rune]int, rows, columns []rune) {
-// 	fmt.Printf("%6s", "")
-// 	for _, column := range columns {
-// 		fmt.Printf("%6c", column)
-// 	}
-// 	fmt.Println()
+func printMatrix(matrix map[rune]map[rune]int, rows, columns []rune) {
+	fmt.Printf("%6s", "")
+	for _, column := range columns {
+		fmt.Printf("%6c", column)
+	}
+	fmt.Println()
 
-// 	for _, row := range rows {
-// 		fmt.Printf("%6c", row)
-// 		for _, column := range columns {
-// 			if value, ok := matrix[row][column]; ok {
-// 				fmt.Printf("%6d", value)
-// 			} else {
-// 				fmt.Printf("%6s", "-")
-// 			}
-// 		}
-// 		fmt.Println()
-// 	}
-// }
+	for _, row := range rows {
+		fmt.Printf("%6c", row)
+		for _, column := range columns {
+			if value, ok := matrix[row][column]; ok {
+				fmt.Printf("%6d", value)
+			} else {
+				fmt.Printf("%6s", "-")
+			}
+		}
+		fmt.Println()
+	}
+}
 
 func createWaypointMatrix(alphabet []rune) map[rune]map[rune]int {
 	matrix := make(map[rune]map[rune]int)
@@ -43,6 +43,7 @@ func createWaypointMatrix(alphabet []rune) map[rune]map[rune]int {
 		}
 		matrix[from] = distancesMap
 	}
+	// printMatrix(matrix, alphabet, alphabet)
 	return matrix
 }
 
@@ -71,7 +72,9 @@ func rearrangedTotalDistance(rawInput string) int {
 	rearranged := make([]rune, 0, len(instructions))
 	for i := range instructions {
 		if i == 0 {
+			index := slices.Index(instructionsRemaining, 'r')
 			rearranged = append(rearranged, 'r')
+			slices.Delete(instructionsRemaining, index, index+1)
 		}
 		var currentWaypoint = rearranged[len(rearranged)-1]
 		type NewWaypoint struct {
@@ -91,6 +94,7 @@ func rearrangedTotalDistance(rawInput string) int {
 			}
 		}
 		rearranged = append(rearranged, newWaypoint.waypoint)
+		slices.Delete(instructionsRemaining, newWaypoint.pos, newWaypoint.pos+1)
 	}
 	dist := totalDistance(string(rearranged))
 	return dist
