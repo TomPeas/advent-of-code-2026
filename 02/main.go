@@ -43,7 +43,7 @@ func createWaypointMatrix(alphabet []rune) map[rune]map[rune]int {
 		}
 		matrix[from] = distancesMap
 	}
-	//printMatrix(matrix, alphabet, alphabet)
+	// printMatrix(matrix, alphabet, alphabet)
 	return matrix
 }
 
@@ -56,7 +56,7 @@ func totalDistance(rawInput string) int {
 	matrix := createWaypointMatrix(alphabet)
 	instructions := parseInput(rawInput)
 	var totalDistance int
-	var currentWaypoint rune = alphabet[0]
+	var currentWaypoint = alphabet[0]
 	for _, instruction := range instructions {
 		totalDistance += matrix[currentWaypoint][instruction]
 		currentWaypoint = instruction
@@ -70,13 +70,13 @@ func rearrangedTotalDistance(rawInput string) int {
 	instructions := parseInput(rawInput)
 	instructionsRemaining := slices.Clone(instructions)
 	rearranged := make([]rune, 0, len(instructions))
-	for i, _ := range instructions {
+	for i := range instructions {
 		if i == 0 {
 			index := slices.Index(instructionsRemaining, 'r')
 			rearranged = append(rearranged, 'r')
 			slices.Delete(instructionsRemaining, index, index+1)
 		}
-		var currentWaypoint rune = rearranged[len(rearranged)-1]
+		var currentWaypoint = rearranged[len(rearranged)-1]
 		type NewWaypoint struct {
 			waypoint rune
 			distance int
