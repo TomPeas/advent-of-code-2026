@@ -1,7 +1,6 @@
 package main
 
 import (
-	"cmp"
 	"fmt"
 	"math"
 	"slices"
@@ -58,7 +57,7 @@ func computeRotatedCorner(side side) []coords {
 
 func CountSquaresInMap(input string) int {
 	treeCoords := parseInput(input)
-	var squares int = 0
+	var squares = 0
 	for i, coord := range treeCoords {
 		for _, other := range treeCoords[i+1:] {
 			if other.y != coord.y {
@@ -70,7 +69,6 @@ func CountSquaresInMap(input string) int {
 			if parallelCornerA != -1 && parallelCornerB != -1 {
 				squares++
 			}
-
 		}
 	}
 	return squares
@@ -78,7 +76,7 @@ func CountSquaresInMap(input string) int {
 
 func CountSquaresWithRotationInMap(input string) int {
 	treeCoords := parseInput(input)
-	var squares [][]coords = [][]coords{}
+	var count = 0
 	for i, coord := range treeCoords {
 		for _, other := range treeCoords[i+1:] {
 			length := computeSideLength(coord, other)
@@ -87,19 +85,11 @@ func CountSquaresWithRotationInMap(input string) int {
 			parallelCornerA := slices.Index(treeCoords, rotatedCorners[0])
 			parallelCornerB := slices.Index(treeCoords, rotatedCorners[1])
 			if parallelCornerA != -1 && parallelCornerB != -1 {
-				squareCoords := []coords{coord, other, rotatedCorners[0], rotatedCorners[1]}
-				slices.SortFunc(squareCoords, func(a, b coords) int {
-					return cmp.Compare(a.x, b.x)
-				})
-				if slices.Index(squares, squareCoords) != -1 {
-					continue
-				}
-				fmt.Println("Square: ", squareCoords)
-				squares = append(squares, squareCoords)
+				count++
 			}
 		}
 	}
-	return len(squares)
+	return count / 2
 }
 
 func main() {

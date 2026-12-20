@@ -52,7 +52,7 @@ func main() {
 	sort.Slice(slices, func(i, j int) bool {
 		return len(slices[i]) > len(slices[j])
 	})
-	var result int = slices[0][0] * slices[1][0] * slices[2][0]
+	var result = slices[0][0] * slices[1][0] * slices[2][0]
 	fmt.Println("Part 1 Result:", result)
 	end := slices[len(slices)-3:]
 	fmt.Println("Part 2 Result:", end[0][0]*end[1][0]*end[2][0])
