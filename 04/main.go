@@ -8,10 +8,6 @@ import (
 	"github.com/TomPeas/advent-of-code-2026/internal/input"
 )
 
-var (
-	colours = []rune{'r', 'g', 'b', 'o', 'v', 'y'}
-)
-
 func fitPattern(barcodeSegment, pattern []rune) bool {
 	for i, char := range barcodeSegment {
 		if pattern[i] == '?' {
